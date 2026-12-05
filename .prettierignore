@@ -1,0 +1,2 @@
+# formatted by `make sort-recipes` (jq --indent 4)
+src/resources/recipes.json

@@ -10,7 +10,7 @@ const props = defineProps<{
 }>();
 
 const ingredients = computed(() =>
-  servingIngredients(props.ingredients, props.baseServings, props.servings)
+  servingIngredients(props.ingredients, props.baseServings, props.servings),
 );
 </script>
 

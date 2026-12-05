@@ -28,7 +28,7 @@ export const useRecipeStore = defineStore("recipe-store", {
               .map((words) => words.toLowerCase());
 
             return searchWords.every((sw) =>
-              strings.some((e) => e.indexOf(sw) > -1)
+              strings.some((e) => e.indexOf(sw) > -1),
             );
           });
           return filteredList;

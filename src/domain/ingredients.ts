@@ -42,7 +42,7 @@ const decimalUnits = ["mg", "g", "kg", "ml", "cl", "dl", "l"];
 
 function getIngredientAmountFormatted(
   amount: number | undefined,
-  unit: string | undefined
+  unit: string | undefined,
 ) {
   if (amount == null) {
     return "";
@@ -61,7 +61,7 @@ function getIngredientAmountFormatted(
 function getIngredientAmount(
   ingredient: Ingredient,
   baseServings: number | undefined,
-  servings: number
+  servings: number,
 ): number | undefined {
   if (ingredient.quantity == null) {
     return undefined;
@@ -71,7 +71,7 @@ function getIngredientAmount(
 
 function getIngredientName(
   ingredient: Ingredient,
-  amount: number | undefined
+  amount: number | undefined,
 ): string {
   if (isSingular(amount)) {
     return singularName(ingredient.name);
@@ -81,7 +81,7 @@ function getIngredientName(
 
 function getUnit(
   ingredient: Ingredient,
-  amount: number | undefined
+  amount: number | undefined,
 ): string | undefined {
   if (ingredient.unit != null && isSingular(amount)) {
     return singularUnit(ingredient.unit);
@@ -96,7 +96,7 @@ function isSingular(amount: number | undefined): boolean {
 export function servingIngredients(
   ingredients: Ingredient[],
   baseServings: number | undefined,
-  servings: number
+  servings: number,
 ): ServingIngredient[] {
   return ingredients.map((ingredient) => {
     const amount = getIngredientAmount(ingredient, baseServings, servings);
