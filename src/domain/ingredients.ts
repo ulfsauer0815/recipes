@@ -28,8 +28,32 @@ function singularUnit(plural: string): string {
   return unitMapping[plural] ?? plural;
 }
 
-function getIngredientAmountFormatted(amount: number | undefined) {
-  return amount?.toLocaleString(undefined, { maximumFractionDigits: 2 }) ?? "";
+const fractions: [number, string][] = [
+  [1 / 4, "¼"],
+  [1 / 3, "⅓"],
+  [1 / 2, "½"],
+  [2 / 3, "⅔"],
+  [3 / 4, "¾"],
+];
+
+const decimalUnits = ["mg", "g", "kg", "ml", "cl", "dl", "l"];
+
+function getIngredientAmountFormatted(
+  amount: number | undefined,
+  unit: string | undefined
+) {
+  if (amount == null) {
+    return "";
+  }
+  const whole = Math.floor(amount);
+  const fraction =
+    unit != null && decimalUnits.includes(unit)
+      ? undefined
+      : fractions.find(([value]) => Math.abs(amount - whole - value) < 0.01);
+  if (fraction) {
+    return whole > 0 ? `${whole}${fraction[1]}` : fraction[1];
+  }
+  return amount.toLocaleString(undefined, { maximumFractionDigits: 2 });
 }
 
 function getIngredientAmount(
@@ -76,7 +100,7 @@ export function servingIngredients(
     const amount = getIngredientAmount(ingredient, baseServings, servings);
     return {
       name: getIngredientName(ingredient, amount),
-      amount: getIngredientAmountFormatted(amount),
+      amount: getIngredientAmountFormatted(amount, ingredient.unit),
       unit: getUnit(ingredient, amount),
       replacement: ingredient.replacement,
     };
