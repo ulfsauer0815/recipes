@@ -6,6 +6,8 @@ const ingredientMapping: Record<string, string> = {
   Eier: "Ei",
   Tomaten: "Tomate",
   Zwiebeln: "Zwiebel",
+  "Zwiebeln (rot)": "Zwiebel (rot)",
+  Lorbeerblätter: "Lorbeerblatt",
   "Eier (Eiweiß)": "Ei (Eiweiß)",
   "Eier (Eigelb)": "Ei (Eigelb)",
   Mandeln: "Mandel",
