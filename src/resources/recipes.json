@@ -501,6 +501,265 @@
         ]
     },
     {
+        "name": "Linsenbolognese",
+        "draft": true,
+        "slug": "linsenbolognese",
+        "shortDescription": "Bolo ohne Fleisch, voller Geschmack!",
+        "defaultServings": 8,
+        "baseServings": 8,
+        "ingredients": [
+            {
+                "name": "Rote Linsen",
+                "quantity": 200,
+                "unit": "g"
+            },
+            {
+                "name": "Soja-Schnetzel",
+                "quantity": 120,
+                "unit": "g"
+            },
+            {
+                "name": "Gemüsebrühe",
+                "quantity": 760,
+                "unit": "ml"
+            },
+            {
+                "name": "Zwiebeln",
+                "quantity": 2
+            },
+            {
+                "name": "Knoblauch",
+                "quantity": 2,
+                "unit": "Zehen"
+            },
+            {
+                "name": "Karotten",
+                "quantity": 4
+            },
+            {
+                "name": "Sellerieknolle",
+                "quantity": 480,
+                "unit": "g",
+                "replacement": "480 g Zucchini"
+            },
+            {
+                "name": "Zucchini",
+                "quantity": 240,
+                "unit": "g"
+            },
+            {
+                "name": "Tomatenmark",
+                "quantity": 4,
+                "unit": "EL"
+            },
+            {
+                "name": "Balsamico",
+                "quantity": 4,
+                "unit": "EL"
+            },
+            {
+                "name": "Tomaten (gestückelt)",
+                "quantity": 800,
+                "unit": "ml"
+            },
+            {
+                "name": "Tomaten (passiert)",
+                "quantity": 1000,
+                "unit": "g"
+            },
+            {
+                "name": "Sahne",
+                "quantity": 120,
+                "unit": "ml"
+            },
+            {
+                "name": "Worcestersauce (vegetarisch)",
+                "quantity": 24,
+                "unit": "ml"
+            },
+            {
+                "name": "Sojasauce",
+                "quantity": 2,
+                "unit": "TL"
+            },
+            {
+                "name": "Lorbeerblätter",
+                "quantity": 4
+            },
+            {
+                "name": "Thymian",
+                "quantity": 4,
+                "unit": "TL"
+            },
+            {
+                "name": "Piment",
+                "quantity": 1,
+                "unit": "TL"
+            },
+            {
+                "name": "Salz"
+            },
+            {
+                "name": "Pfeffer"
+            }
+        ],
+        "steps": [
+            {
+                "description": "Soja-Schnetzel in heißer Gemüsebrühe ca. 10 Minuten einweichen. Übrige Brühe abgießen",
+                "ingredients": [
+                    {
+                        "name": "Soja-Schnetzel",
+                        "quantity": 120,
+                        "unit": "g"
+                    },
+                    {
+                        "name": "Gemüsebrühe",
+                        "quantity": 280,
+                        "unit": "ml"
+                    }
+                ]
+            },
+            {
+                "description": "Karotten, Sellerie und Zucchini fein würfeln",
+                "ingredients": [
+                    {
+                        "name": "Karotten",
+                        "quantity": 4
+                    },
+                    {
+                        "name": "Sellerieknolle",
+                        "quantity": 480,
+                        "unit": "g",
+                        "replacement": "480 g Zucchini"
+                    },
+                    {
+                        "name": "Zucchini",
+                        "quantity": 240,
+                        "unit": "g"
+                    }
+                ]
+            },
+            {
+                "description": "Zwiebeln und Knoblauch fein schneiden",
+                "ingredients": [
+                    {
+                        "name": "Zwiebeln",
+                        "quantity": 2
+                    },
+                    {
+                        "name": "Knoblauch",
+                        "quantity": 2,
+                        "unit": "Zehen"
+                    }
+                ]
+            },
+            {
+                "description": "Zwiebeln in einem großen Topf glasig dünsten. Zum Schluss den Knoblauch für 1-2 Minuten dazugeben"
+            },
+            {
+                "description": "Tomatenmark dazugeben und kurz anbraten",
+                "ingredients": [
+                    {
+                        "name": "Tomatenmark",
+                        "quantity": 4,
+                        "unit": "EL"
+                    }
+                ]
+            },
+            {
+                "description": "Die roten Linsen dazugeben und anschwitzen",
+                "ingredients": [
+                    {
+                        "name": "Rote Linsen",
+                        "quantity": 200,
+                        "unit": "g"
+                    }
+                ]
+            },
+            {
+                "description": "Mit Gemüsebrühe ablöschen und 10 Minuten köcheln lassen",
+                "ingredients": [
+                    {
+                        "name": "Gemüsebrühe",
+                        "quantity": 480,
+                        "unit": "ml"
+                    }
+                ]
+            },
+            {
+                "description": "Gestückelte Tomaten, Passata und Lorbeerblätter dazugeben und erwärmen",
+                "ingredients": [
+                    {
+                        "name": "Tomaten (gestückelt)",
+                        "quantity": 800,
+                        "unit": "ml"
+                    },
+                    {
+                        "name": "Tomaten (passiert)",
+                        "quantity": 1000,
+                        "unit": "g"
+                    },
+                    {
+                        "name": "Lorbeerblätter",
+                        "quantity": 4
+                    }
+                ]
+            },
+            {
+                "description": "In einer Pfanne die Karotten dünsten bzw. anbraten. Nach 5-10 Minuten Sellerie und Zucchini dazugeben und dünsten, bis die Zucchini glasig und das Gemüse gar ist. Dann in den Topf geben"
+            },
+            {
+                "description": "Die Soja-Schnetzel in einer Pfanne bei mittlerer bis hoher Hitze anbraten und dabei regelmäßig umrühren"
+            },
+            {
+                "description": "Mit Balsamico, Worcestersauce und Sojasauce ablöschen, umrühren und in den Topf geben",
+                "ingredients": [
+                    {
+                        "name": "Balsamico",
+                        "quantity": 4,
+                        "unit": "EL"
+                    },
+                    {
+                        "name": "Worcestersauce (vegetarisch)",
+                        "quantity": 24,
+                        "unit": "ml"
+                    },
+                    {
+                        "name": "Sojasauce",
+                        "quantity": 2,
+                        "unit": "TL"
+                    }
+                ]
+            },
+            {
+                "description": "Mit Thymian, Piment, Sahne, Salz und Pfeffer abschmecken. Lorbeerblätter vor dem Servieren entfernen",
+                "ingredients": [
+                    {
+                        "name": "Thymian",
+                        "quantity": 4,
+                        "unit": "TL"
+                    },
+                    {
+                        "name": "Piment",
+                        "quantity": 1,
+                        "unit": "TL"
+                    },
+                    {
+                        "name": "Sahne",
+                        "quantity": 120,
+                        "unit": "ml"
+                    },
+                    {
+                        "name": "Salz"
+                    },
+                    {
+                        "name": "Pfeffer"
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "name": "Linsensalat mit Gemüse",
         "draft": true,
         "slug": "linsensalat-mit-gemuese",
