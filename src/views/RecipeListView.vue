@@ -13,7 +13,7 @@ const searchQuery = ref();
       type="text"
       placeholder="Suche.."
       :value="searchQuery"
-      @input="searchQuery = $event.target.value"
+      @input="searchQuery = ($event.target as HTMLInputElement).value"
     />
   </div>
   <RecipeList :searchQuery="searchQuery" />
