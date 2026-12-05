@@ -5,8 +5,7 @@ function notEmpty<TValue>(value: TValue | null | undefined): value is TValue {
   return value !== null && value !== undefined;
 }
 
-export const useRecipeStore = defineStore({
-  id: "recipe-store",
+export const useRecipeStore = defineStore("recipe-store", {
   state: () => ({
     list: recipesJson,
   }),
