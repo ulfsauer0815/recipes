@@ -19,7 +19,6 @@ const ingredientMapping: Record<string, string> = {
 
 const unitMapping: Record<string, string> = {
   Zehen: "Zehe",
-  Bund: "Bunde",
 };
 
 function singularName(plural: string): string {
