@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { servingIngredients } from "../ingredients";
+import type { Ingredient } from "../types";
 
 function amount(quantity: number, baseServings: number, servings: number) {
   return servingIngredients(
@@ -54,5 +55,86 @@ describe("servingIngredients amount formatting", () => {
       servingIngredients([{ name: "Test", quantity: 3, unit: "EL" }], 2, 1)[0]
         .amount,
     ).toBe("1½");
+  });
+
+  it("shows two thirds", () => {
+    expect(amount(2, 3, 1)).toBe("⅔");
+    expect(amount(5, 3, 1)).toBe("1⅔");
+  });
+
+  it("shows fractions for values close to a fraction", () => {
+    expect(amount(0.33, 1, 1)).toBe("⅓");
+    expect(amount(0.67, 1, 1)).toBe("⅔");
+  });
+});
+
+function serve(ingredient: Ingredient, baseServings = 1, servings = 1) {
+  return servingIngredients([ingredient], baseServings, servings)[0];
+}
+
+describe("servingIngredients amount calculation", () => {
+  it("scales the quantity to the number of servings", () => {
+    expect(serve({ name: "Mehl", quantity: 200, unit: "g" }, 4, 6).amount).toBe(
+      "300",
+    );
+  });
+
+  it("treats missing or zero base servings as one serving", () => {
+    expect(serve({ name: "Test", quantity: 2 }, undefined, 3).amount).toBe("6");
+    expect(serve({ name: "Test", quantity: 2 }, 0, 3).amount).toBe("6");
+  });
+});
+
+describe("servingIngredients singular forms", () => {
+  it("uses the singular name for amounts up to one", () => {
+    expect(serve({ name: "Eier", quantity: 1 }).name).toBe("Ei");
+    expect(serve({ name: "Eier", quantity: 1 }, 2, 1).name).toBe("Ei");
+    expect(serve({ name: "Lorbeerblätter", quantity: 1 }).name).toBe(
+      "Lorbeerblatt",
+    );
+    expect(serve({ name: "Zwiebeln (rot)", quantity: 1 }).name).toBe(
+      "Zwiebel (rot)",
+    );
+  });
+
+  it("keeps the plural name for amounts above one", () => {
+    expect(serve({ name: "Eier", quantity: 2 }).name).toBe("Eier");
+    expect(serve({ name: "Eier", quantity: 3 }, 2, 1).name).toBe("Eier");
+  });
+
+  it("keeps names without a singular mapping", () => {
+    expect(serve({ name: "Mehl", quantity: 1, unit: "g" }).name).toBe("Mehl");
+  });
+
+  it("keeps the name without quantity", () => {
+    expect(serve({ name: "Eier" }).name).toBe("Eier");
+  });
+
+  it("uses the singular unit for amounts up to one", () => {
+    expect(serve({ name: "Knoblauch", quantity: 1, unit: "Zehen" }).unit).toBe(
+      "Zehe",
+    );
+    expect(serve({ name: "Knoblauch", quantity: 2, unit: "Zehen" }).unit).toBe(
+      "Zehen",
+    );
+  });
+
+  it("keeps Bund for any amount", () => {
+    expect(serve({ name: "Petersilie", quantity: 1, unit: "Bund" }).unit).toBe(
+      "Bund",
+    );
+    expect(serve({ name: "Petersilie", quantity: 2, unit: "Bund" }).unit).toBe(
+      "Bund",
+    );
+  });
+});
+
+describe("servingIngredients replacement", () => {
+  it("passes the replacement through", () => {
+    expect(
+      serve({ name: "Butter", quantity: 1, replacement: "Margarine" })
+        .replacement,
+    ).toBe("Margarine");
+    expect(serve({ name: "Butter", quantity: 1 }).replacement).toBeUndefined();
   });
 });
