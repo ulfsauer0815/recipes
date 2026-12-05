@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
     plugins: [vue()],
-    base: env.BASE_URL || '',
+    base: env.BASE_PATH || '/',
     resolve: {
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
